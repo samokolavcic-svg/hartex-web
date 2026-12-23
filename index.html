@@ -87,7 +87,7 @@ nav{display:flex;gap:28px;margin-left:auto}nav a{text-decoration:none;font-size:
 .stage{height:340px;perspective:1100px;display:grid;place-items:center;position:relative;margin:8px 0 6px;overflow:hidden}
 .stage:before{content:"";position:absolute;left:12%;right:12%;bottom:44px;height:46px;border-radius:50%;background:radial-gradient(closest-side,rgba(60,35,15,.35),transparent)}
 .box{position:relative;transform-style:preserve-3d;transform:rotateX(-26deg) rotateY(-34deg);width:0;height:0;transition:transform .6s}
-.box div{position:absolute;background-size:560px;backface-visibility:hidden;transition:width .4s,height .4s,transform .4s}
+.box div{position:absolute;background-size:cover;background-position:center;backface-visibility:hidden;transition:width .4s,height .4s,transform .4s}
 .box .t{filter:brightness(1.08)}.box .f{filter:brightness(.9)}.box .e{filter:brightness(.7);background-size:cover}
 .fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 label{display:block;font-size:15px;font-weight:600}
