@@ -14,7 +14,6 @@
 <meta property="og:description" content="Lesni elementi, deske, lepljene plošče, peleti in briketi. Družinsko podjetje od leta 1994.">
 <meta property="og:image" content="https://samokolavcic-svg.github.io/hartex-web/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" as="image" href="img/hero.jpg">
 <style>
 @font-face{font-family:Archivo;font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(fonts/archivo-latin-ext-standard-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
 @font-face{font-family:Archivo;font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(fonts/archivo-latin-standard-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
@@ -76,11 +75,10 @@ nav{display:flex;gap:28px;margin-left:auto}nav a{text-decoration:none;font-size:
 .tile:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 38%,rgba(20,12,7,.88))}
 .tile span{position:relative;z-index:1;padding:26px;display:block;width:100%}.tile b{display:block;font-stretch:118%;font-weight:750;font-size:clamp(23px,2.2vw,32px);line-height:1.08;letter-spacing:-.02em}
 .tile em{font-style:normal;display:block;margin:8px 0 12px;max-width:34em}.tile u{font-weight:650;text-underline-offset:5px;text-decoration-thickness:1.5px}
-.tile:nth-child(6){grid-column:1/-1;height:360px;background:var(--blue);align-items:center}
-.tile:nth-child(6) img{left:auto;width:54%}.tile:nth-child(6):after{display:none}.tile:nth-child(6) span{width:46%;padding:44px}
+.tile:nth-child(6){grid-column:1/-1;height:auto;background:var(--blue)}.tile:nth-child(6):after{display:none}.tile:nth-child(6) span{padding:44px}.tile:nth-child(6) b{font-size:clamp(26px,3.4vw,46px)}
 
 .quote{position:relative;isolation:isolate;overflow:hidden;color:#fff;background:var(--dark);min-height:min(760px,90vh);padding:90px var(--pad);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
-.quote>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}.quote:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(24,14,8,.93),rgba(24,14,8,.72) 55%,rgba(24,14,8,.35))}
+.quote>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}.quote:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(18,11,7,.86),rgba(18,11,7,.5) 45%,rgba(18,11,7,.05) 80%)}
 .quote blockquote{margin:0;font:italic 400 clamp(34px,6vw,86px)/1.08 var(--serif);letter-spacing:-.015em;max-width:12.5em;min-height:2.2em;transition:opacity .3s;text-wrap:balance}
 .quote p{color:#f0cb98;margin:26px 0 34px;font-size:18px}
 
@@ -143,7 +141,7 @@ footer{background:var(--dark);color:#d9cbbd;padding:36px var(--pad);display:flex
 @media(max-width:600px){
  .logo img{height:23px}.lang button{width:36px}header{min-height:68px}
  .tile,.tile:nth-child(n){grid-column:1/-1;height:330px}.tile span{padding:22px}
- .tile:nth-child(6){height:auto;flex-direction:column;align-items:stretch}.tile:nth-child(6) img{position:static;width:100%;height:210px}.tile:nth-child(6) span{width:100%;padding:24px 22px}
+ .tile:nth-child(6){height:auto}.tile:nth-child(6) span{padding:30px 22px}
  .form{grid-template-columns:minmax(0,1fr)}.form>*{grid-column:1/-1}.stage{height:260px}.contact dl div{grid-template-columns:minmax(0,1fr);gap:2px}.map text{font-size:27px}
  .hero .btn{width:100%}.hero .row{width:100%}
 }
@@ -173,7 +171,7 @@ footer{background:var(--dark);color:#d9cbbd;padding:36px var(--pad);display:flex
 </div>
 <main id="main">
 <div class="hero">
-  <img src="img/hero.jpg" alt="" width="2200" height="1400" fetchpriority="high">
+  <img src="img/hero.jpg" srcset="img/hero-m.jpg 1400w, img/hero.jpg 2400w" sizes="100vw" alt="" width="2400" height="1350" fetchpriority="high">
   <h1 data-i="h1">Les za vso Evropo, iz Orehovelj</h1>
   <div class="hrow"><p data-i="lead">Hartex je družinsko podjetje, ki od leta 1994 trguje z lesom in lesnimi polproizvodi. Delamo nekaj metrov od italijanske meje.</p>
   <div class="row"><a class="btn" href="#izracun" data-i="cta">Pripravite povpraševanje</a><a class="btn line" href="tel:+38653954433">+386 5 395 44 33</a></div></div>
@@ -190,7 +188,7 @@ footer{background:var(--dark);color:#d9cbbd;padding:36px var(--pad);display:flex
 </section>
 
 <section class="quote" aria-live="polite">
-  <img src="img/citat.jpg" alt="" loading="lazy" width="2000" height="1300">
+  <img src="img/citat.jpg" alt="" loading="lazy" width="2200" height="1238">
   <blockquote id="q"></blockquote><p id="qa"></p><button class="btn line" id="qn" data-i="more">Še ena</button>
 </section>
 
@@ -329,7 +327,7 @@ function open(){const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{time
 function lang(l){L=l;store.set('hx-lang',l);document.documentElement.lang=l;all('[data-i]').forEach(e=>e.textContent=T[l][e.dataset.i]);all('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
  $('sw').innerHTML=S.map(s=>`<div class="plank" style="background-image:url(img/${s[0]}-v.jpg)"><button type="button" class="n">${s[2][l][0]}</button><div class="det"><p>${s[2][l][1]}</p><div class="dens"><i><b style="width:${(s[1]-500)/2.5}%"></b></i>${s[1]} kg/m³</div><a class="btn line" href="#izracun">${M[l].use}</a></div></div>`).join('');all('.plank').forEach((e,i)=>e.onclick=()=>{if(cur!==i)wood(i)});
  const v=$('c-les').value||0;$('c-les').innerHTML=S.map((s,i)=>`<option value="${i}">${s[2][l][0]}</option>`).join('');$('c-les').value=v;
- $('prod').innerHTML=P.map(p=>`<button type="button" class="tile"><img src="img/${p[0]}.jpg" alt="" loading="lazy" width="1120" height="840"><span><b>${p[1][l][0]}</b><em>${p[1][l][1]}</em><u>${M[l].ask}</u></span></button>`).join('');
+ $('prod').innerHTML=P.map(p=>`<button type="button" class="tile">${p[0]==='prostori'?'':`<img src="img/${p[0]}.jpg" alt="" loading="lazy" width="1200" height="900">`}<span><b>${p[1][l][0]}</b><em>${p[1][l][1]}</em><u>${M[l].ask}</u></span></button>`).join('');
  all('.tile').forEach((b,i)=>b.onclick=()=>{const t=M[L].about(P[i][1][L][0]),e=$('f-msg');if(!e.value.includes(t))e.value=(e.value.trim()?e.value.trim()+'\n':'')+t+'\n';save();$('form').scrollIntoView({block:'center'});$('f-ime').focus({preventScroll:true})});
  $('lq').textContent=M[l].lq;gate();
  $('sent').hidden=true;wood(cur,true);list();quote();year();open()}
