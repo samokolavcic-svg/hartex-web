@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hartex, trgovina z lesom in lesnimi polproizvodi</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Hartex d.o.o., družinsko podjetje iz Orehovelj pri Novi Gorici: lesni elementi, deske, lepljene plošče, peleti in briketi. Bukev, hrast, jesen, češnja in javor.">
+<style>
+@font-face{font-family:Fraunces;font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/fraunces-latin-ext-opsz-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
+@font-face{font-family:Fraunces;font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/fraunces-latin-opsz-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:Fraunces;font-style:italic;font-weight:100 900;font-display:swap;src:url(fonts/fraunces-latin-ext-opsz-italic.woff2) format('woff2');unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
+@font-face{font-family:Fraunces;font-style:italic;font-weight:100 900;font-display:swap;src:url(fonts/fraunces-latin-opsz-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/inter-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
+@font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/inter-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
+:root{color-scheme:light;--walnut:#2b1e16;--walnut2:#45301f;--oak:#c8975a;--oak-l:#f3e6d3;--cream:#f7f3ec;--blue:#489ccc;--blue-d:#236a94;--ink:#1f1a16;--mute:#6b6057;--line:#ddd0bf;--serif:Fraunces,Georgia,serif;--pad:max(20px,calc((100vw - 1200px)/2))}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.6 Inter,system-ui,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,50px)}
+h3{font-size:24px}
+p{margin:0;max-width:62ch}
+a{color:inherit}
+img{display:block;max-width:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+[hidden]{display:none!important}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:50;background:#fff;padding:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border:0;border-radius:8px;background:var(--oak);color:var(--walnut);font-weight:600;text-decoration:none}
+.btn:hover{background:#dbab6e}
+.btn.dark{background:var(--walnut);color:#fff}.btn.dark:hover{background:var(--walnut2)}
+.btn.line{background:none;border:1px solid currentColor;color:inherit}.btn.line:hover{background:rgba(255,255,255,.12)}
+
+header{position:sticky;top:0;z-index:20;background:var(--walnut);color:#fff;display:flex;align-items:center;gap:26px;padding:0 var(--pad);min-height:68px}
+.logo img{height:29px;width:auto;filter:brightness(0) invert(1)}
+nav{display:flex;gap:24px;margin-left:auto}
+nav a{text-decoration:none;font-size:15px;padding:12px 0}nav a:hover{color:var(--oak)}
+.lang{display:flex}
+.lang button{background:none;border:0;padding:0;width:44px;height:44px;display:grid;place-items:center}
+.lang img{width:28px;height:21px;border-radius:3px;opacity:.6;box-shadow:0 0 0 1px rgba(255,255,255,.25)}
+.lang button:hover img{opacity:1}.lang button[aria-pressed=true] img{opacity:1;box-shadow:0 0 0 2px var(--walnut),0 0 0 4px var(--oak)}
+.staff{border:1px solid rgba(255,255,255,.35);background:none;color:#fff;border-radius:8px;min-height:44px;padding:0 16px;font-size:15px;display:inline-flex;align-items:center;text-decoration:none}.staff:hover{border-color:var(--oak);color:var(--oak)}
+.menu{display:none;background:none;border:0;color:#fff;width:44px;height:44px;padding:10px}
+
+.hero{position:relative;color:#fff;background:var(--walnut);min-height:min(780px,calc(100svh - 68px));display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;isolation:isolate}
+.wood,.wood i{position:absolute;inset:0;z-index:-2}
+.wood i{background-size:cover;background-position:center;opacity:0;transition:opacity .9s}
+.wood i.on{opacity:1}
+.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(34,23,16,.95) 0,rgba(34,23,16,.88) 38%,rgba(34,23,16,.28) 68%,rgba(34,23,16,.05))}
+.say{padding:clamp(48px,9vh,104px) var(--pad) 40px}
+.say h1{font-size:clamp(42px,6.6vw,84px);line-height:1;letter-spacing:-.02em;max-width:9.5em}
+.say p{font-size:19px;margin:24px 0 32px;max-width:34em;color:#f0e4d6}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.pick{background:rgba(34,23,16,.9);padding:20px var(--pad) 24px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px 44px;align-items:center}
+.sw{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.sw button{background:none;border:0;padding:0;color:#fff;text-align:left;font-size:15px}
+.sw span{display:block;height:58px;border-radius:5px;background-size:330px;background-position:40% 30%;margin-bottom:7px;box-shadow:0 0 0 1px rgba(255,255,255,.18)}
+.sw button[aria-pressed=true]{font-weight:600}
+.sw button[aria-pressed=true] span{box-shadow:0 0 0 3px var(--walnut),0 0 0 5px #fff}
+.sinfo{font-size:16px;color:#f0e4d6}.sinfo b{display:block;font:500 24px/1.2 var(--serif);color:#fff;margin-bottom:4px}
+
+section{padding:clamp(64px,9vw,116px) var(--pad)}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 56px;align-items:end;margin-bottom:44px}
+.prod{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:36px 24px}
+.prod article{grid-column:span 3;display:flex;flex-direction:column}
+.prod article:nth-child(-n+2){grid-column:span 6}
+.prod img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:6px;background:#dcbf96}
+.prod article:nth-child(-n+2) img{aspect-ratio:16/10}
+.prod h3{margin:18px 0 6px}
+.prod p{color:var(--mute);flex:1}
+.ask{align-self:flex-start;background:none;border:0;padding:10px 0;min-height:44px;color:var(--blue-d);font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}.ask:hover{text-decoration-thickness:2px}
+
+.quote{position:relative;overflow:hidden;color:#fff;background:linear-gradient(135deg,#33231a,#5a3d27 60%,#7a5434);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-height:440px}
+.quote:before{content:"";position:absolute;inset:0;opacity:.2;background:repeating-radial-gradient(ellipse at 108% 55%,transparent 0 17px,rgba(255,255,255,.5) 18px,transparent 21px)}
+.quote>*{position:relative}
+.quote blockquote{margin:0;font:italic 400 clamp(30px,4.8vw,58px)/1.18 var(--serif);max-width:18em;min-height:2.4em;transition:opacity .3s;text-wrap:balance}
+.quote p{color:#e9c08c;margin:20px 0 28px}
+
+.calc{background:var(--oak-l)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px 72px;align-items:start}
+.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px}
+label{display:block;font-size:14px;font-weight:500}
+input,select,textarea{width:100%;margin-top:6px;border:1px solid #bfae99;border-radius:7px;background:#fff;min-height:48px;padding:10px 12px;font-size:16px;font-weight:400}
+input[type=number]{font-variant-numeric:tabular-nums}
+.w2{grid-column:span 2}
+.out{display:flex;flex-wrap:wrap;gap:8px 44px;margin:30px 0 24px;border-top:1px solid #d3bd9e;padding-top:24px}
+.out b{display:block;font:500 clamp(38px,5vw,56px)/1.05 var(--serif);font-variant-numeric:tabular-nums}
+.small{font-size:14px;color:var(--mute)}
+.form{background:#fff;border-radius:10px;padding:clamp(22px,3vw,36px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.form h3,.form .full{grid-column:1/-1}
+.form textarea{min-height:120px;resize:vertical}
+.items{list-style:none;margin:0;padding:0}
+.items li{display:flex;gap:10px;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);font-size:15px}
+.items button{flex:none;border:0;background:none;width:44px;height:44px;font-size:20px;color:var(--mute)}
+.sent{background:var(--oak-l);border-radius:7px;padding:16px}
+.sent pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.5 Inter,sans-serif;margin:10px 0}
+
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px 64px;align-items:center;overflow:hidden}
+.about p{margin-top:18px}
+.about svg{width:112%;max-width:none;height:auto;display:block}
+.yr{margin-top:34px;border-top:1px solid var(--line);padding-top:22px}
+.yr output{display:block;min-height:6.2em}.yr output b{display:block;font:500 46px/1.1 var(--serif);font-variant-numeric:tabular-nums;color:var(--blue-d)}
+input[type=range]{accent-color:var(--blue-d);padding:0;border:0;background:none;min-height:44px;margin:0}
+.ring{fill:none;stroke:#9a6a3c;stroke-opacity:.75;pointer-events:none}.ring.sel{stroke:var(--blue-d);stroke-opacity:1;stroke-width:6}
+
+.way{background:var(--walnut);color:#fff}
+.way ol{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:3px solid var(--oak)}
+.way li{position:relative;padding:30px 32px 0 0}
+.way li:before{content:"";position:absolute;top:-10px;left:0;width:17px;height:17px;border-radius:50%;background:var(--oak);box-shadow:0 0 0 5px var(--walnut)}
+.way li p{color:#e3d5c5;margin-top:10px}
+
+.contact{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:44px 72px}
+.contact .tel{display:inline-block;font:500 clamp(32px,5vw,58px)/1.15 var(--serif);text-decoration:none;margin-top:22px;white-space:nowrap}.contact .tel:hover{color:var(--blue-d)}
+.contact dl{margin:0}.contact dl div{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:12px;padding:15px 0;border-bottom:1px solid var(--line)}
+.contact dt{color:var(--mute)}.contact dd{margin:0;overflow-wrap:anywhere}
+.open{font-weight:600;margin-top:14px}.open:before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;background:#a88f77;margin-right:9px}.open.yes:before{background:#2e7d4f}
+footer{background:var(--walnut);color:#d9c9b8;padding:32px var(--pad);display:flex;flex-wrap:wrap;gap:14px 36px;align-items:center;justify-content:space-between;font-size:14px}
+footer img{height:24px;filter:brightness(0) invert(1)}
+
+.login{position:relative;isolation:isolate;min-height:calc(100svh - 68px);display:grid;grid-template-columns:minmax(0,620px) 1fr;background:var(--walnut);overflow:hidden}
+.panel{background:rgba(34,23,16,.95);color:#fff;padding:clamp(40px,8vh,88px) 56px 48px var(--pad);display:flex;flex-direction:column;justify-content:center;grid-column:1;min-width:min(100%,560px)}
+.panel h1{font-size:clamp(36px,4.6vw,56px);outline:0}
+.panel p{color:#f0e4d6;margin:18px 0 30px}
+.tool{display:flex;gap:20px;align-items:center;justify-content:space-between;background:var(--cream);color:var(--ink);border-radius:8px;padding:20px 22px;margin-bottom:12px;text-decoration:none}
+.tool:hover{background:#fff;box-shadow:0 0 0 3px var(--oak)}.tool b{display:block;font:500 22px/1.25 var(--serif)}.tool svg{flex:none;width:26px;height:26px;color:var(--blue-d)}
+.panel .lq{font:400 19px/1.4 var(--serif);color:#e9c08c;margin:22px 0 26px}
+.back{align-self:flex-start;padding:10px 0;text-underline-offset:4px}
+
+@media(max-width:940px){
+ .login{grid-template-columns:minmax(0,1fr)}
+ .menu{display:block;margin-left:auto}header{gap:12px;flex-wrap:wrap}
+ nav{display:none;order:9;width:100%;flex-direction:column;gap:0;margin:0;padding-bottom:14px}header.open nav{display:flex}
+ .head,.two,.about,.contact,.pick{grid-template-columns:minmax(0,1fr)}
+ .prod article,.prod article:nth-child(-n+2){grid-column:span 6}.prod article:nth-child(-n+2) img{aspect-ratio:4/3}
+ .hero:after{background:linear-gradient(180deg,rgba(34,23,16,.8) 0,rgba(34,23,16,.7) 55%,rgba(34,23,16,.2))}
+ .about svg{width:100%;max-width:560px;margin:auto}
+}
+@media(max-width:600px){
+ .panel{padding:44px 20px}header .staff{display:none}header.open .staff{display:flex;justify-content:center;order:10;width:100%;margin-bottom:16px}.logo img{height:22px}.lang button{width:36px}header{gap:4px 8px}
+ .prod{gap:32px 0}.prod article,.prod article:nth-child(-n+2){grid-column:1/-1}
+ .sw{gap:7px}.sw button{font-size:13px}.sw span{height:46px}
+ .form{grid-template-columns:minmax(0,1fr)}.form>*{grid-column:1/-1}
+ .way ol{grid-template-columns:minmax(0,1fr);border-top:0;border-left:3px solid var(--oak);gap:30px;margin-left:8px}.way li{padding:0 0 0 28px}.way li:before{top:6px;left:-10px}
+ .contact dl div{grid-template-columns:minmax(0,1fr);gap:2px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#ponudba" data-i="skip">Na vsebino</a>
+<header id="top">
+  <a class="logo" href="#top" aria-label="Hartex"><img src="img/logo.png" alt="Hartex" width="157" height="29"></a>
+  <button class="menu" id="menu" aria-label="Meni" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <nav id="nav">
+    <a href="#ponudba" data-i="n1">Ponudba</a><a href="#izracun" data-i="n2">Izračun in povpraševanje</a><a href="#podjetje" data-i="n3">O podjetju</a><a href="#kontakt" data-i="n4">Kontakt</a>
+  </nav>
+  <div class="lang" role="group" aria-label="Jezik / Lingua / Language"><button data-l="sl" aria-label="Slovenščina" title="Slovenščina" lang="sl"><img src="img/flag-si.svg" alt="" width="28" height="21"></button><button data-l="it" aria-label="Italiano" title="Italiano" lang="it"><img src="img/flag-it.svg" alt="" width="28" height="21"></button><button data-l="hr" aria-label="Hrvatski" title="Hrvatski" lang="hr"><img src="img/flag-hr.svg" alt="" width="28" height="21"></button><button data-l="en" aria-label="English" title="English" lang="en"><img src="img/flag-gb.svg" alt="" width="28" height="21"></button></div>
+  <a class="staff" id="staff" href="#prijava" data-i="staff">Prijava</a>
+</header>
+
+<div class="login" id="prijava" hidden>
+  <div class="wood" id="wood2" aria-hidden="true"></div>
+  <div class="panel">
+    <h1 tabindex="-1" id="lh" data-i="dh">Prijava za zaposlene</h1>
+    <p data-i="dp">Izberite orodje. Prijavljeni morate biti v svoj Google račun, ob prvem vstopu pa vpišete še geslo orodja.</p>
+    <div id="tools"></div>
+    <p class="lq"><i id="lq"></i></p>
+    <a class="back" href="#top" data-i="close">Nazaj na spletno stran</a>
+  </div>
+</div>
+<main id="main">
+<div class="hero">
+  <div class="wood" id="wood" aria-hidden="true"></div>
+  <div class="say">
+    <h1 data-i="h1">Les za vso Evropo, iz Orehovelj</h1>
+    <p data-i="lead">Hartex je družinsko podjetje, ki od leta 1994 trguje z lesom in lesnimi polproizvodi. Delamo nekaj metrov od italijanske meje.</p>
+    <div class="row"><a class="btn" href="#izracun" data-i="cta">Pripravite povpraševanje</a><a class="btn line" href="tel:+38653954433">+386 5 395 44 33</a></div>
+  </div>
+  <div class="pick"><div class="sw" id="sw"></div><div class="sinfo" id="sinfo" aria-live="polite"></div></div>
+</div>
+
+<section id="ponudba">
+  <div class="head"><h2 data-i="ph">Kaj lahko naročite</h2><p data-i="pp">Les listavcev iz različnih evropskih držav, od surove deske do elementa po vaši meri. Za ogrevanje še peleti in briketi.</p></div>
+  <div class="prod" id="prod"></div>
+</section>
+
+<section class="quote" aria-live="polite">
+  <blockquote id="q"></blockquote><p id="qa"></p>
+  <button class="btn line" id="qn" data-i="more">Še ena</button>
+</section>
+
+<section class="calc" id="izracun">
+  <div class="two">
+    <div>
+      <h2 data-i="ch">Koliko kubikov potrebujete?</h2>
+      <p style="margin-top:18px" data-i="cp">Vpišite mere in število kosov. Izračun lahko z enim klikom dodate v povpraševanje.</p>
+      <div class="fields">
+        <label class="w2"><span data-i="f1">Vrsta lesa</span><select id="c-les"></select></label>
+        <label><span data-i="f2">Kosov</span><input id="c-n" type="number" min="1" inputmode="numeric" value="1000"></label>
+        <label><span data-i="f3">Debelina, mm</span><input id="c-a" type="number" min="1" inputmode="decimal" value="50"></label>
+        <label><span data-i="f4">Širina, mm</span><input id="c-b" type="number" min="1" inputmode="decimal" value="50"></label>
+        <label><span data-i="f5">Dolžina, mm</span><input id="c-c" type="number" min="1" inputmode="decimal" value="450"></label>
+      </div>
+      <div class="out" aria-live="polite"><div><b id="o-m3"></b><span data-i="o1">prostornina</span></div><div><b id="o-kg"></b><span data-i="o2">približna teža</span></div></div>
+      <button class="btn dark" id="add" data-i="add">Dodaj v povpraševanje</button>
+      <p class="small" style="margin-top:16px" data-i="cn">Teža je ocena za zračno suh les s povprečno gostoto vrste. Dejanska je odvisna od vlažnosti.</p>
+    </div>
+    <form class="form" id="form">
+      <h3 data-i="fh">Vaše povpraševanje</h3>
+      <ul class="items full" id="items"></ul>
+      <label><span data-i="g1">Ime in priimek</span><input id="f-ime" required autocomplete="name"></label>
+      <label><span data-i="g2">Podjetje</span><input id="f-pod" autocomplete="organization"></label>
+      <label class="full"><span data-i="g3">E-pošta ali telefon</span><input id="f-kon" required></label>
+      <label class="full"><span data-i="g4">Sporočilo</span><textarea id="f-msg"></textarea></label>
+      <button class="btn dark full" data-i="send">Pripravi e-pošto</button>
+      <p class="small full" data-i="fn">Odpre se vaš program za e-pošto z že napisanim sporočilom. Pošljete ga sami.</p>
+      <div class="sent full" id="sent" hidden><b data-i="s1">Če se program za e-pošto ni odprl, sporočilo kopirajte in pošljite na hartex@siol.net</b><pre id="txt"></pre><button type="button" class="btn dark" id="copy" data-i="copy">Kopiraj sporočilo</button></div>
+    </form>
+  </div>
+</section>
+
+<section class="about" id="podjetje">
+  <div>
+    <h2 data-i="ah">Vsako leto ena letnica</h2>
+    <p data-i="a1">Hartex je družinsko podjetje. Od leta 1994 smo si nabrali izkušnje z meddržavnimi posli in sodelovali s partnerji iz skoraj vse Evrope.</p>
+    <p data-i="a2">Poslovna filozofija podjetja je celovitost: pregledni posli, dobro obveščeni partnerji in držana beseda.</p>
+    <div class="yr"><output id="yo" for="yi"></output><input type="range" id="yi" min="1994" step="1" aria-label="Leto"></div>
+  </div>
+  <svg id="rings" viewBox="0 0 640 640" role="img" aria-label="Prerez debla z letnico za vsako leto od 1994"></svg>
+</section>
+
+<section class="way">
+  <h2 data-i="wh">Pot lesa do vas</h2>
+  <ol>
+    <li><h3 data-i="w1">Žage v vzhodni Evropi</h3><p data-i="w1p">Z dobavitelji, predvsem z območja nekdanje Jugoslavije, sodelujemo že vrsto let. Pazimo na kontrolirano poreklo lesa.</p></li>
+    <li><h3 data-i="w2">Orehovlje pri Novi Gorici</h3><p data-i="w2p">Pisarne in skladišče na približno 370 m², ob mejnem prehodu Vrtojba in blizu proizvajalcev stolov v pokrajini Pordenone.</p></li>
+    <li><h3 data-i="w3">Kupci po Evropi</h3><p data-i="w3p">Največ prodamo v Italijo, na Hrvaško, v Nemčijo, Avstrijo in Španijo ter v severne države EU.</p></li>
+  </ol>
+</section>
+
+<section class="contact" id="kontakt">
+  <div>
+    <h2 data-i="kh">Pokličite ali nas obiščite</h2>
+    <a class="tel" href="tel:+38653954433">+386 5 395 44 33</a>
+    <p class="open" id="open"></p>
+  </div>
+  <dl>
+    <div><dt data-i="k1">Naslov</dt><dd>Hartex d.o.o.<br>Orehovlje 2a, 5291 Miren<br><a href="https://www.google.com/maps/search/?api=1&query=Hartex+Orehovlje+2a+5291+Miren" target="_blank" rel="noopener" data-i="map">Odpri zemljevid</a></dd></div>
+    <div><dt data-i="k2">Druga številka</dt><dd><a href="tel:+38653954435">+386 5 395 44 35</a></dd></div>
+    <div><dt data-i="k3">E-pošta</dt><dd><a href="mailto:hartex@siol.net">hartex@siol.net</a></dd></div>
+    <div><dt data-i="k4">Odpiralni čas</dt><dd data-i="k4v">Ponedeljek–petek, 8.00–16.00</dd></div>
+    <div><dt data-i="k5">ID za DDV</dt><dd>SI83001174</dd></div>
+  </dl>
+</section>
+</main>
+<footer id="foot"><img src="img/logo.png" alt="Hartex" width="130" height="24"><span data-i="ft">Hartex d.o.o., trgovina z lesom in lesnimi polproizvodi</span><span>© <span id="now"></span> Hartex d.o.o.</span></footer>
+
+<script>
+{
+// Naslova spletnih aplikacij (Apps Script, objava /exec).
+const ORODJA=['',''];
+
+const $=i=>document.getElementById(i),all=s=>[...document.querySelectorAll(s)];
+const T={
+it:{skip:'Vai al contenuto',n1:'Prodotti',n2:'Calcolo e richiesta',n3:'Azienda',n4:'Contatti',staff:'Accesso',h1:'Legno per tutta l’Europa, da Orehovlje',lead:'Hartex è un’azienda familiare che dal 1994 commercia legname e semilavorati in legno. Siamo a pochi metri dal confine italiano.',cta:'Prepara una richiesta',ph:'Che cosa potete ordinare',pp:'Legno di latifoglie da diversi paesi europei, dalla tavola grezza all’elemento su misura. Per il riscaldamento anche pellet e bricchetti.',more:'Un’altra',ch:'Quanti metri cubi vi servono?',cp:'Inserite le misure e il numero di pezzi. Con un clic aggiungete il calcolo alla richiesta.',f1:'Specie legnosa',f2:'Pezzi',f3:'Spessore, mm',f4:'Larghezza, mm',f5:'Lunghezza, mm',o1:'volume',o2:'peso indicativo',add:'Aggiungi alla richiesta',cn:'Il peso è una stima per legno essiccato all’aria con la densità media della specie. Quello effettivo dipende dall’umidità.',fh:'La vostra richiesta',g1:'Nome e cognome',g2:'Azienda',g3:'E-mail o telefono',g4:'Messaggio',send:'Prepara l’e-mail',fn:'Si apre il vostro programma di posta con il messaggio già scritto. L’invio spetta a voi.',s1:'Se il programma di posta non si è aperto, copiate il messaggio e inviatelo a hartex@siol.net',copy:'Copia il messaggio',ah:'Ogni anno un anello',a1:'Hartex è un’azienda familiare. Dal 1994 abbiamo maturato esperienza negli scambi internazionali e collaborato con partner di quasi tutta l’Europa.',a2:'La nostra filosofia è la completezza: affari trasparenti, partner ben informati e parola mantenuta.',wh:'Il percorso del legno',w1:'Segherie dell’Europa orientale',w1p:'Collaboriamo da molti anni con fornitori soprattutto dell’ex Jugoslavia. Curiamo la provenienza controllata del legno.',w2:'Orehovlje, vicino a Nova Gorica',w2p:'Uffici e magazzino su circa 370 m², accanto al valico di Vrtojba e vicino ai produttori di sedie della provincia di Pordenone.',w3:'Clienti in Europa',w3p:'Vendiamo soprattutto in Italia, Croazia, Germania, Austria e Spagna e nei paesi del nord dell’UE.',kh:'Chiamateci o venite a trovarci',k1:'Indirizzo',map:'Apri la mappa',k2:'Secondo numero',k3:'E-mail',k4:'Orario',k4v:'Lunedì–venerdì, 8.00–16.00',k5:'Partita IVA',ft:'Hartex d.o.o., commercio di legname e semilavorati in legno',dh:'Accesso dipendenti',dp:'Scegliete lo strumento. Dovete aver effettuato l’accesso al vostro account Google; al primo ingresso inserite anche la password dello strumento.',close:'Torna al sito'},
+hr:{skip:'Na sadržaj',n1:'Ponuda',n2:'Izračun i upit',n3:'O tvrtki',n4:'Kontakt',staff:'Prijava',h1:'Drvo za cijelu Europu, iz Orehovlja',lead:'Hartex je obiteljska tvrtka koja od 1994. trguje drvom i drvnim poluproizvodima. Radimo nekoliko metara od talijanske granice.',cta:'Pripremite upit',ph:'Što možete naručiti',pp:'Drvo listača iz raznih europskih zemalja, od neobrađene daske do elementa po vašoj mjeri. Za grijanje još peleti i briketi.',more:'Još jedna',ch:'Koliko kubika trebate?',cp:'Upišite mjere i broj komada. Izračun jednim klikom dodajete u upit.',f1:'Vrsta drva',f2:'Komada',f3:'Debljina, mm',f4:'Širina, mm',f5:'Duljina, mm',o1:'obujam',o2:'približna težina',add:'Dodaj u upit',cn:'Težina je procjena za zračno suho drvo prosječne gustoće za tu vrstu. Stvarna ovisi o vlažnosti.',fh:'Vaš upit',g1:'Ime i prezime',g2:'Tvrtka',g3:'E-pošta ili telefon',g4:'Poruka',send:'Pripremi e-poštu',fn:'Otvara se vaš program za e-poštu s već napisanom porukom. Šaljete je sami.',s1:'Ako se program za e-poštu nije otvorio, kopirajte poruku i pošaljite je na hartex@siol.net',copy:'Kopiraj poruku',ah:'Svake godine jedan god',a1:'Hartex je obiteljska tvrtka. Od 1994. stekli smo iskustvo u međunarodnoj trgovini i surađivali s partnerima iz gotovo cijele Europe.',a2:'Poslovna filozofija tvrtke je cjelovitost: pregledni poslovi, dobro obaviješteni partneri i održana riječ.',wh:'Put drva do vas',w1:'Pilane u istočnoj Europi',w1p:'S dobavljačima, ponajprije s područja bivše Jugoslavije, surađujemo već dugi niz godina. Pazimo na kontrolirano podrijetlo drva.',w2:'Orehovlje kod Nove Gorice',w2p:'Uredi i skladište na približno 370 m², uz granični prijelaz Vrtojba i blizu proizvođača stolica u pokrajini Pordenone.',w3:'Kupci diljem Europe',w3p:'Najviše prodajemo u Italiju, Hrvatsku, Njemačku, Austriju i Španjolsku te u sjeverne zemlje EU-a.',kh:'Nazovite nas ili nas posjetite',k1:'Adresa',map:'Otvori kartu',k2:'Drugi broj',k3:'E-pošta',k4:'Radno vrijeme',k4v:'Ponedjeljak–petak, 8.00–16.00',k5:'PDV ID',ft:'Hartex d.o.o., trgovina drvom i drvnim poluproizvodima',dh:'Prijava za zaposlenike',dp:'Odaberite alat. Morate biti prijavljeni u svoj Google račun, a pri prvom ulasku upisujete i lozinku alata.',close:'Natrag na stranicu'},
+en:{skip:'Skip to content',n1:'Products',n2:'Calculator and inquiry',n3:'Company',n4:'Contact',staff:'Sign in',h1:'Wood for all of Europe, from Orehovlje',lead:'Hartex is a family company that has traded in wood and semi-finished wood products since 1994. We work a few metres from the Italian border.',cta:'Prepare an inquiry',ph:'What you can order',pp:'Hardwood from different European countries, from rough boards to elements cut to your size. For heating, pellets and briquettes too.',more:'Another one',ch:'How many cubic metres do you need?',cp:'Enter the dimensions and number of pieces. One click adds the result to your inquiry.',f1:'Species',f2:'Pieces',f3:'Thickness, mm',f4:'Width, mm',f5:'Length, mm',o1:'volume',o2:'approximate weight',add:'Add to inquiry',cn:'The weight is an estimate for air-dried wood at the average density of the species. The actual figure depends on moisture.',fh:'Your inquiry',g1:'Full name',g2:'Company',g3:'Email or phone',g4:'Message',send:'Prepare email',fn:'Your email app opens with the message already written. You send it yourself.',s1:'If your email app did not open, copy the message and send it to hartex@siol.net',copy:'Copy message',ah:'One ring for every year',a1:'Hartex is a family company. Since 1994 we have gained experience in cross-border trade and worked with partners from almost all of Europe.',a2:'Our business philosophy is completeness: transparent deals, well-informed partners and a promise kept.',wh:'How the wood reaches you',w1:'Sawmills in Eastern Europe',w1p:'We have worked for many years with suppliers mainly from the former Yugoslavia. We take care that the origin of the wood is controlled.',w2:'Orehovlje near Nova Gorica',w2p:'Offices and a warehouse of about 370 m², next to the Vrtojba border crossing and close to the chair makers of Pordenone province.',w3:'Customers across Europe',w3p:'We sell most to Italy, Croatia, Germany, Austria and Spain, and to the northern EU countries.',kh:'Call us or come by',k1:'Address',map:'Open map',k2:'Second number',k3:'Email',k4:'Opening hours',k4v:'Monday–Friday, 8:00–16:00',k5:'VAT number',ft:'Hartex d.o.o., trade in wood and semi-finished wood products',dh:'Staff sign-in',dp:'Choose a tool. You need to be signed in to your Google account, and the first time you also enter the tool’s password.',close:'Back to the website'}};
+T.sl={};all('[data-i]').forEach(e=>T.sl[e.dataset.i]=e.textContent);
+
+// gostota: povprečje za zračno suh les, kg/m3
+const S=[
+['hrast',710,{sl:['Hrast','Trd in obstojen, z izrazito teksturo. Za pohištvo, stopnice in tla.'],it:['Rovere','Duro e durevole, con venatura marcata. Per mobili, scale e pavimenti.'],hr:['Hrast','Tvrd i postojan, izražene teksture. Za namještaj, stubišta i podove.'],en:['Oak','Hard and durable, with a strong grain. For furniture, stairs and floors.']}],
+['bukev',720,{sl:['Bukev','Enakomerna in trdna, dobro se krivi. Klasika za stole in mizarstvo.'],it:['Faggio','Omogeneo e resistente, si curva bene. Un classico per sedie e falegnameria.'],hr:['Bukva','Ujednačena i čvrsta, dobro se savija. Klasik za stolice i stolariju.'],en:['Beech','Even and strong, and it bends well. A classic for chairs and joinery.']}],
+['jesen',690,{sl:['Jesen','Žilav in prožen, s svetlo, živahno teksturo. Za pohištvo in ročaje.'],it:['Frassino','Tenace ed elastico, con venatura chiara e vivace. Per mobili e manici.'],hr:['Jasen','Žilav i elastičan, svijetle i živahne teksture. Za namještaj i drške.'],en:['Ash','Tough and springy, with a pale, lively grain. For furniture and handles.']}],
+['cesnja',610,{sl:['Češnja','Topla rdečkasta barva, ki s časom potemni. Za pohištvo in notranjo opremo.'],it:['Ciliegio','Colore rossastro caldo che scurisce nel tempo. Per mobili e interni.'],hr:['Trešnja','Topla crvenkasta boja koja s vremenom potamni. Za namještaj i interijere.'],en:['Cherry','A warm reddish colour that deepens with age. For furniture and interiors.']}],
+['javor',630,{sl:['Javor','Svetel, gladek in umirjen. Za pohištvo, delovne plošče in glasbila.'],it:['Acero','Chiaro, liscio e discreto. Per mobili, piani di lavoro e strumenti musicali.'],hr:['Javor','Svijetao, gladak i miran. Za namještaj, radne ploče i glazbala.'],en:['Maple','Pale, smooth and calm. For furniture, worktops and instruments.']}]];
+const P=[
+['elementi',{sl:['Lesni elementi','V standardnih debelinah in velikostih, prilagodimo jih tudi vaši meri.'],it:['Elementi in legno','In spessori e misure standard, adattabili anche alle vostre esigenze.'],hr:['Drvni elementi','U standardnim debljinama i veličinama, prilagođavamo ih i vašoj mjeri.'],en:['Wood elements','In standard thicknesses and sizes, and adapted to your own dimensions.']}],
+['deske',{sl:['Deske','Bukev, hrast, jesen, češnja in javor za nadaljnjo obdelavo.'],it:['Tavole','Faggio, rovere, frassino, ciliegio e acero per la lavorazione.'],hr:['Daske','Bukva, hrast, jasen, trešnja i javor za daljnju obradu.'],en:['Boards','Beech, oak, ash, cherry and maple for further processing.']}],
+['plosce',{sl:['Lepljene plošče','Za pohištvo, police, stopnice in notranjo opremo.'],it:['Pannelli lamellari','Per mobili, ripiani, scale e arredamento.'],hr:['Lijepljene ploče','Za namještaj, police, stubišta i uređenje interijera.'],en:['Glued panels','For furniture, shelves, stairs and interiors.']}],
+['peleti',{sl:['Peleti','Lesni peleti za peči in kotle.'],it:['Pellet','Pellet di legno per stufe e caldaie.'],hr:['Peleti','Drveni peleti za peći i kotlove.'],en:['Pellets','Wood pellets for stoves and boilers.']}],
+['briketi',{sl:['Briketi','Stisnjen les za kamine in peči.'],it:['Bricchetti','Legno pressato per camini e stufe.'],hr:['Briketi','Prešano drvo za kamine i peći.'],en:['Briquettes','Pressed wood for fireplaces and stoves.']}],
+['prostori',{sl:['Oddaja poslovnih prostorov','Zanima vas prostor ob meji? Povprašajte, kaj je trenutno prosto.'],it:['Affitto di locali commerciali','Vi interessa uno spazio vicino al confine? Chiedete che cosa è libero.'],hr:['Najam poslovnih prostora','Zanima vas prostor uz granicu? Pitajte što je trenutačno slobodno.'],en:['Business premises to let','Interested in space by the border? Ask what is currently free.']}]];
+const Q={sl:[['Najlepša bukev je tista, ki je že na kamionu.','stara skladiščna resnica'],['Les ne laže – letnice povedo vse.','Hartex'],['Če bi denar rasel na drevesih, bi ga prodajali po kubiku.','Hartex'],['Bukev, hrast, jesen, češnja, javor – in vsaka paleta s svojo zgodbo.','Hartex'],['Hrast potrebuje stoletje. Mi potrebujemo samo pravo število palet.','Hartex'],['Celovitost je naša poslovna filozofija. Tudi pri vsoti kubikov.','Hartex'],['Gozd ne pozna meja. Carina žal jih.','Hartex']],
+it:[['Il faggio più bello è quello già sul camion.','vecchia verità di magazzino'],['Il legno non mente: gli anelli dicono tutto.','Hartex'],['Se i soldi crescessero sugli alberi, li venderemmo al metro cubo.','Hartex'],['Faggio, rovere, frassino, ciliegio, acero: ogni bancale ha la sua storia.','Hartex'],['Alla quercia serve un secolo. A noi solo il numero giusto di bancali.','Hartex'],['La completezza è la nostra filosofia. Anche nella somma dei metri cubi.','Hartex'],['Il bosco non conosce confini. La dogana purtroppo sì.','Hartex']],
+hr:[['Najljepša bukva je ona koja je već na kamionu.','stara skladišna istina'],['Drvo ne laže – godovi kažu sve.','Hartex'],['Da novac raste na drveću, prodavali bismo ga po kubiku.','Hartex'],['Bukva, hrast, jasen, trešnja, javor – i svaka paleta sa svojom pričom.','Hartex'],['Hrastu treba stoljeće. Nama treba samo pravi broj paleta.','Hartex'],['Cjelovitost je naša poslovna filozofija. I kod zbroja kubika.','Hartex'],['Šuma ne poznaje granice. Carina ih, nažalost, poznaje.','Hartex']],
+en:[['The finest beech is the one already on the truck.','old warehouse truth'],['Wood never lies. The rings tell you everything.','Hartex'],['If money grew on trees, we would sell it by the cubic metre.','Hartex'],['Beech, oak, ash, cherry, maple, and every pallet with a story of its own.','Hartex'],['An oak needs a century. We only need the right number of pallets.','Hartex'],['Completeness is our business philosophy. Even when adding up cubic metres.','Hartex'],['The forest knows no borders. Customs, sadly, does.','Hartex']]};
+const M={
+sl:{soon:'Povezava bo dodana kmalu.',ask:'Povprašajte',about:n=>'Zanima me: '+n,none:'Dodajte izračun ali samo napišite, kaj iščete.',pcs:'kosov',rm:'Odstrani',den:'povprečna gostota',subj:'Povpraševanje',copied:'Kopirano',y0:'Začetek podjetja Hartex.',y9:'Priznanje Gazela: eno najhitreje rastočih podjetij v Sloveniji.',yn:n=>n+'. letnica podjetja.',yt:n=>'Danes: '+n+' letnic in nova že raste.',on:'Zdaj smo odprti, do 16.00',off:'Zdaj smo zaprti',hol:'Danes je praznik. Pred obiskom nam pišite.',lq:'Dobra evidenca je kot suh hrast: trdna, pregledna in brez neprijetnih presenečenj.',t:[['Dobavnice in CMR','Izdelava dobavnic in tovornih listov'],['Delovni čas','Vnos ur in potni nalogi']]},
+it:{soon:'Il link sarà disponibile a breve.',ask:'Chiedi informazioni',about:n=>'Mi interessa: '+n,none:'Aggiungete un calcolo o scrivete semplicemente che cosa cercate.',pcs:'pezzi',rm:'Rimuovi',den:'densità media',subj:'Richiesta',copied:'Copiato',y0:'Nasce Hartex.',y9:'Premio Gazela: una delle aziende in più rapida crescita in Slovenia.',yn:n=>'Anello numero '+n+' dell’azienda.',yt:n=>'Oggi: '+n+' anelli, e uno nuovo sta crescendo.',on:'Ora siamo aperti, fino alle 16.00',off:'Ora siamo chiusi',hol:'Oggi in Slovenia è festa. Scriveteci prima di venire.',lq:'Un buon registro è come il rovere stagionato: solido, chiaro e senza brutte sorprese.',t:[['Bolle di consegna e CMR','Preparazione di bolle e lettere di vettura'],['Orario di lavoro','Registrazione delle ore e trasferte']]},
+hr:{soon:'Poveznica će uskoro biti dodana.',ask:'Pošaljite upit',about:n=>'Zanima me: '+n,none:'Dodajte izračun ili samo napišite što tražite.',pcs:'komada',rm:'Ukloni',den:'prosječna gustoća',subj:'Upit',copied:'Kopirano',y0:'Početak tvrtke Hartex.',y9:'Priznanje Gazela: jedna od najbrže rastućih tvrtki u Sloveniji.',yn:n=>n+'. god tvrtke.',yt:n=>'Danas: '+n+'. god, a novi već raste.',on:'Sada je otvoreno, do 16.00',off:'Sada je zatvoreno',hol:'Danas je u Sloveniji praznik. Pišite nam prije dolaska.',lq:'Dobra evidencija je kao suhi hrast: čvrsta, pregledna i bez neugodnih iznenađenja.',t:[['Dostavnice i CMR','Izrada dostavnica i teretnih listova'],['Radno vrijeme','Unos sati i putni nalozi']]},
+en:{soon:'The link will be added soon.',ask:'Ask about this',about:n=>'I am interested in: '+n,none:'Add a calculation, or just write what you are looking for.',pcs:'pcs',rm:'Remove',den:'average density',subj:'Inquiry',copied:'Copied',y0:'Hartex begins.',y9:'Gazela award: one of the fastest-growing companies in Slovenia.',yn:n=>'Ring number '+n+' of the company.',yt:n=>'Today: '+n+' rings, and a new one is growing.',on:'We are open now, until 16:00',off:'We are closed now',hol:'Today is a public holiday in Slovenia. Write to us before visiting.',lq:'Good records are like dry oak: solid, clear and free of unpleasant surprises.',t:[['Delivery notes and CMR','Create delivery notes and consignment notes'],['Working hours','Log hours and travel orders']]}};
+
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+let L=T[store.get('hx-lang')]?store.get('hx-lang'):'sl',cur=0,qi=0,items=[];
+const loc=()=>L==='en'?'en-GB':L==='it'?'it-IT':L==='hr'?'hr-HR':'sl-SI',num=(v,d)=>v.toLocaleString(loc(),{maximumFractionDigits:d});
+
+$('wood').innerHTML=S.map(s=>'<i></i>').join('');
+function wood(i,first){cur=i;const w=$('wood').children[i];w.style.backgroundImage=`url(img/${S[i][0]}.jpg)`;$('wood2').innerHTML=`<i class="on" style="background-image:url(img/${S[i][0]}.jpg)"></i>`;[...$('wood').children].forEach((e,j)=>e.classList.toggle('on',j===i));
+ all('#sw button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));const[n,d]=S[i][2][L];$('sinfo').innerHTML=`<b>${n}</b>${d} ${M[L].den[0].toUpperCase()+M[L].den.slice(1)}: ${S[i][1]} kg/m³.`;if(!first){$('c-les').value=i;calc()}}
+function calc(){const v=['c-a','c-b','c-c','c-n'].map(i=>Math.max(0,+$(i).value||0)),m=v[0]*v[1]*v[2]*v[3]/1e9,kg=m*S[+$('c-les').value||0][1];$('o-m3').textContent=num(m,3)+' m³';$('o-kg').textContent=num(kg>=100?Math.round(kg/10)*10:Math.round(kg),0)+' kg';$('add').disabled=!m;return{s:+$('c-les').value||0,v,m}}
+const line=t=>`${S[t.s][2][L][0]}, ${t.v[0]} × ${t.v[1]} × ${t.v[2]} mm, ${num(t.v[3],0)} ${M[L].pcs}, ${num(t.m,3)} m³`;
+function list(){const u=$('items');u.textContent='';if(!items.length){const p=document.createElement('p');p.className='small';p.textContent=M[L].none;u.append(p)}
+ items.forEach((t,i)=>{const li=document.createElement('li'),b=document.createElement('button');li.append(line(t));b.type='button';b.textContent='×';b.ariaLabel=M[L].rm;b.onclick=()=>{items.splice(i,1);list();save()};li.append(b);u.append(li)})}
+const F=['f-ime','f-pod','f-kon','f-msg'];
+const save=()=>store.set('hx-draft',{items,f:F.map(i=>$(i).value)});
+const d0=store.get('hx-draft');if(d0){items=(Array.isArray(d0.items)?d0.items:[]).filter(t=>S[t?.s]&&Array.isArray(t.v)&&t.v.length===4&&t.v.every(Number.isFinite)&&Number.isFinite(t.m));F.forEach((i,j)=>$(i).value=d0.f?.[j]||'')}
+
+function quote(){const[a,b]=Q[L][qi];$('q').textContent=L==='sl'?'„'+a+'“':L==='hr'?'„'+a+'”':L==='it'?'«'+a+'»':'“'+a+'”';$('qa').textContent=b}
+const Y=new Date().getFullYear(),C=320;
+function ringPath(r,k){let d='';for(let a=0;a<=360;a+=5){const t=a*Math.PI/180,g=r/300,R=r*(1+.035*Math.sin(2*t+.6)*g+.02*Math.sin(3*t+2)*g)+1.6*Math.sin(5*t+k*.35)*g+.7*Math.sin(9*t+k)*g;d+=(a?'L':'M')+(C-8+R*Math.cos(t)).toFixed(1)+' '+(C+6+R*Math.sin(t)).toFixed(1)}return d+'Z'}
+const N=Y-1994+1,step=278/N;
+$('rings').innerHTML=`<defs><radialGradient id="g"><stop offset="0" stop-color="#b57c45"/><stop offset=".45" stop-color="#d3a368"/><stop offset="1" stop-color="#e6c795"/></radialGradient></defs><path d="${ringPath(298,0)}" fill="#3a281c"/><path d="${ringPath(285,0)}" fill="url(#g)"/>`+Array.from({length:N},(_,i)=>`<path class="ring" d="${ringPath(8+step*(i+.6),i)}" stroke-width="${(1.2+1.8*Math.abs(Math.sin(i*1.9))).toFixed(1)}"/>`).join('')+`<path d="M320 326 L548 250 M312 326 L170 486 M316 322 L268 176" stroke="#7a5434" stroke-width="2.2" stroke-opacity=".55" fill="none"/>`;
+function year(){const y=+$('yi').value,n=y-1994+1,m=M[L];const b=document.createElement('b');b.textContent=y;$('yo').replaceChildren(b,y===1994?m.y0:y===2009?m.y9:y===Y?m.yt(n):m.yn(n));all('.ring').forEach((e,i)=>e.classList.toggle('sel',i===n-1))}
+$('yi').max=Y;$('yi').value=2009;$('yi').oninput=year;
+$('rings').onclick=e=>{const r=$('rings').getBoundingClientRect(),k=640/r.width,d=Math.hypot((e.clientX-r.left)*k-312,(e.clientY-r.top)*k-326);$('yi').value=1994+Math.min(N-1,Math.max(0,Math.round((d-8)/step-.6)));year()};
+
+function easterMon(y){const a=y%19,b=y/100|0,c=y%100,h=(19*a+b-(b/4|0)-((b-((b+8)/25|0)+1)/3|0)+15)%30,l=(32+2*(b%4)+2*(c/4|0)-h-c%4)%7,m=(a+11*h+22*l)/451|0,q=h+l-7*m+114,t=new Date(Date.UTC(y,(q/31|0)-1,q%31+2));return(t.getUTCMonth()+1)+'-'+t.getUTCDate()}
+function open(){const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Ljubljana',weekday:'short',year:'numeric',month:'numeric',day:'numeric',hour:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value]));
+ const hol=['1-1','1-2','2-8','4-27','5-1','5-2','6-25','8-15','10-31','11-1','12-25','12-26',easterMon(+p.year)].includes(+p.month+'-'+ +p.day),wk=!/S(at|un)/.test(p.weekday),yes=wk&&!hol&&+p.hour>=8&&+p.hour<16;$('open').textContent=M[L][wk&&hol?'hol':yes?'on':'off'];$('open').classList.toggle('yes',yes)}
+
+function lang(l){L=l;store.set('hx-lang',l);document.documentElement.lang=l;all('[data-i]').forEach(e=>e.textContent=T[l][e.dataset.i]);all('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+ $('sw').innerHTML=S.map(s=>`<button type="button"><span style="background-image:url(img/${s[0]}.jpg)"></span>${s[2][l][0]}</button>`).join('');all('#sw button').forEach((b,i)=>b.onclick=()=>wood(i));
+ const v=$('c-les').value||0;$('c-les').innerHTML=S.map((s,i)=>`<option value="${i}">${s[2][l][0]}</option>`).join('');$('c-les').value=v;
+ $('prod').innerHTML=P.map(p=>`<article><img src="img/${p[0]}.jpg" alt="${p[1][l][0]}" loading="lazy" width="1120" height="840"><h3>${p[1][l][0]}</h3><p>${p[1][l][1]}</p><button type="button" class="ask" aria-label="${M[l].ask}: ${p[1][l][0]}">${M[l].ask}</button></article>`).join('');
+ all('.ask').forEach((b,i)=>b.onclick=()=>{const t=M[L].about(P[i][1][L][0]),e=$('f-msg');if(!e.value.includes(t))e.value=(e.value.trim()?e.value.trim()+'\n':'')+t+'\n';save();$('form').scrollIntoView({block:'center'});$('f-ime').focus({preventScroll:true})});
+ $('tools').innerHTML=ORODJA.map((u,i)=>!u?`<div class="tool"><span><b>${M[l].t[i][0]}</b>${M[l].soon}</span></div>`:`<a class="tool" href="${u}" target="_blank" rel="noopener"><span><b>${M[l].t[i][0]}</b>${M[l].t[i][1]}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>`).join('');$('lq').textContent=M[l].lq;
+ $('sent').hidden=true;wood(cur,true);calc();list();quote();year();open()}
+
+all('.lang button').forEach(b=>b.onclick=()=>lang(b.dataset.l));
+$('qn').onclick=()=>{$('q').style.opacity=0;setTimeout(()=>{qi=(qi+1)%Q[L].length;quote();$('q').style.opacity=1},250)};
+['c-a','c-b','c-c','c-n'].forEach(i=>$(i).oninput=calc);$('c-les').onchange=()=>wood(+$('c-les').value);
+$('add').onclick=()=>{const t=calc();if(t.m){items.push(t);list();save();if(innerWidth<940)$('form').scrollIntoView({block:'start'})}};
+F.forEach(i=>$(i).oninput=save);
+$('form').onsubmit=e=>{e.preventDefault();const t=[...items.map(x=>'- '+line(x)),items.length?'':null,$('f-msg').value.trim(),'',$('f-ime').value,$('f-pod').value,$('f-kon').value].filter(x=>x!==null).join('\n').trim();$('txt').textContent=t;$('sent').hidden=false;$('copy').textContent=T[L].copy;const a=document.createElement('a');a.href='mailto:hartex@siol.net?subject='+encodeURIComponent(M[L].subj+($('f-pod').value?', '+$('f-pod').value:''))+'&body='+encodeURIComponent(t);a.click()};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('txt').textContent);$('copy').textContent=M[L].copied}catch{getSelection().selectAllChildren($('txt'))}};
+$('menu').onclick=()=>$('menu').setAttribute('aria-expanded',$('top').classList.toggle('open'));
+$('nav').onclick=()=>{$('top').classList.remove('open');$('menu').setAttribute('aria-expanded',false)};
+function view(e){const on=location.hash==='#prijava',was=!$('prijava').hidden;$('prijava').hidden=!on;$('main').hidden=$('foot').hidden=on;$('top').classList.remove('open');$('menu').setAttribute('aria-expanded',false);
+ if(on){scrollTo(0,0);if(e)$('lh').focus({preventScroll:true})}else if(was){const t=location.hash.slice(1),x=t&&$(t);if(x&&t!=='top')x.scrollIntoView();else scrollTo(0,0)}}
+addEventListener('hashchange',view);
+$('now').textContent=Y;setInterval(open,60000);
+lang(L);view();
+}
+</script>
+</body>
+</html>
